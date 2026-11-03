@@ -44,3 +44,10 @@ classDiagram
     }
     RR0Data <|-- Investigation
 ```
+
+## In a web application
+
+`import { People, RR0Event } from "@rr0/data"` works in a web application's bundle as in Node: the package's `browser` export
+condition (which Vite, esbuild, webpack and Rollup's node-resolve pick for a browser build) resolves it to `dist/browser.js`, the model
+alone (data, JSON, events, interviews, people, organizations, countries, sources), without the factories and services that read RR0's
+files from disk. Only what the application uses ends up in its bundle. `src/browser.test.ts` keeps anything that needs Node out of it.

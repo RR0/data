@@ -4,7 +4,13 @@
   "author": "Jérôme Beau <rr0@rr0.org> (https://rr0.org)",
   "version": "0.3.52",
   "description": "RR0 data model",
-  "exports": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.js",
+      "default": "./dist/index.js"
+    }
+  },
   "types": "./dist/index.d.ts",
   "engines": {
     "node": ">=20"
