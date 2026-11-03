@@ -4,8 +4,6 @@ import { RR0EventJson } from "../event/RR0EventJson.js"
 export type PeopleJson = RR0DataJson & {
   type?: "people"
 
-  title?: string
-
   name?: string
 
   /**

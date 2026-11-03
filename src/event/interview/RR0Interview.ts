@@ -1,3 +1,4 @@
+import { SaidTexts } from "../../text/SaidText.js"
 import { RR0Event } from "../RR0Event.js"
 import { EventTime, EventTimeValue } from "../EventTime.js"
 import {
@@ -74,7 +75,7 @@ export class RR0Interview extends RR0Event<"interview"> {
   }
 
   private static plain(text: SaidTextJson | undefined): string | undefined {
-    return typeof text === "string" ? text : text ? Object.values(text).find(said => said) : undefined
+    return SaidTexts.any.read(text)
   }
 
   /**

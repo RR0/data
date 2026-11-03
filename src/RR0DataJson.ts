@@ -1,3 +1,4 @@
+import type { SaidText } from "./text/SaidText.js"
 import { SourceJson } from "./source/SourceJson.js"
 import { RR0EventJson } from "./event/RR0EventJson.js"
 
@@ -70,9 +71,9 @@ export type RR0DataJson = {
   qualifier?: string
 
   /**
-   * Long name
+   * Long name, in one or several languages (see SaidText).
    */
-  title?: string
+  title?: SaidText
 
   /**
    * If this data is not more relevant, not the latest version, or state of art,
@@ -86,9 +87,9 @@ export type RR0DataJson = {
   note?: string
 
   /**
-   * A possible short description of this data.
+   * A possible short description of this data, in one or several languages (see SaidText).
    */
-  description?: string
+  description?: SaidText
 
   /**
    * External data from which this data was devised.

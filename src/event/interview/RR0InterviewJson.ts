@@ -1,10 +1,10 @@
 import { RR0EventJson } from "../RR0EventJson.js"
+import type { SaidText } from "../../text/SaidText.js"
 
 /**
- * Text said in one language or in several: a plain string, or one string per language tag ("fr", "en", "pt-BR").
- * A reader whose languages are none of those present reads what is there rather than nothing.
+ * Text said in one language or in several (see SaidText, which it is).
  */
-export type SaidTextJson = string | Readonly<Record<string, string>>
+export type SaidTextJson = SaidText
 
 /**
  * Who did something: a person or an organization of RR0 (by its identifier), or anyone by the name they are given.

@@ -1,3 +1,4 @@
+import { SaidTexts } from "../text/SaidText.js"
 import { People } from "./People.js"
 import { PeopleJson } from "./PeopleJson.js"
 import { RR0EventFactory } from "../event/RR0EventFactory.js"
@@ -54,7 +55,7 @@ export class PeopleFactory extends TypedDataFactory<People, PeopleJson> {
      * When the JSON provides names of its own, its "title" is not the source they were deduced from: it is an
      * explicit override of the name to display.
      */
-    const titleOverride = json.title && (json.lastName || json.firstNames?.length) ? json.title : undefined
+    const titleOverride = json.title && (json.lastName || json.firstNames?.length) ? SaidTexts.any.read(json.title) : undefined
     let title = this.createTitle(json)
     let {lastName, firstNames, qualifier} = this.namesFromTitle(title)
     lastName = json.lastName = json.lastName || lastName

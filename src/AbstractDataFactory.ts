@@ -1,3 +1,4 @@
+import { SaidTexts } from "./text/SaidText.js"
 import path from "path"
 import fs from "fs"
 import { RR0Data } from "./RR0Data.js"
@@ -56,8 +57,9 @@ export abstract class AbstractDataFactory<T extends RR0Data, J extends RR0DataJs
       authors: json.authors,
       url: json.url,
       name: json.name,
-      title: json.title,
-      description: json.description,
+      // An object holds one language (see SaidTexts.any) until objects carry their languages.
+      title: SaidTexts.any.read(json.title),
+      description: SaidTexts.any.read(json.description),
       type: json.type,
       index: json.index,
       events: this.parseEvents(json.events, parent),
@@ -128,7 +130,7 @@ export abstract class AbstractDataFactory<T extends RR0Data, J extends RR0DataJs
    * @param dataJson
    */
   protected createTitle(dataJson: J): string {
-    let title = dataJson.title
+    let title = SaidTexts.any.read(dataJson.title)
     if (!title && dataJson.dirName) {
       title = StringUtil.camelToText(path.basename(dataJson.dirName))
       const names = title.split(" ")

@@ -2,9 +2,9 @@ import { RR0DataJson } from "../RR0DataJson.js"
 
 export type PublicationJson = {
   /**
-   * The editor of the publication
+   * The editor of the publication. Absent for a post, whose publisher is the network itself.
    */
-  publisher: string
+  publisher?: string
 
   /**
    * When the publication occurred.
@@ -20,7 +20,7 @@ export type SourceJson = RR0DataJson & {
    * Dependent sources.
    * @deprecated Use sources of this source-typed RR0Data
    */
-  previousSourceRefs: string[]
+  previousSourceRefs?: string[]
 
   /**
    * A possible subtitle of this source.
