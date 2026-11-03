@@ -17,11 +17,8 @@ export class RR0EventFactory extends TypedDataFactory<RR0Event, RR0EventJson> {
     const data = super.parse(eventJson)
     const time = eventJson.time ? EventTime.parse(eventJson.time) : undefined
     const eventType = eventJson.eventType || eventJson["type"]
-    let placeJson = eventJson.place
-    let place: Place | undefined
-    if (typeof placeJson === "string") {
-      place = new NamedPlace(placeJson) as any
-    }
+    // A place of RR0 by its name, or the place itself as a recording writes it (see PlaceJson).
+    const place: Place | undefined = eventJson.place === undefined ? undefined : NamedPlace.fromJson(eventJson.place)
     // An interview has more than an event does: whom it was held with, who held it, what it established. Read as itself, it keeps them.
     const event = eventType === "interview" ? RR0Interview.fromEventJson(eventJson as unknown as RR0InterviewEventJson) : new RR0Event(eventType, time)
     Object.assign(event, {

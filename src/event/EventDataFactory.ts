@@ -21,7 +21,7 @@ export class EventDataFactory<T extends RR0EventType = RR0EventType> extends Typ
     Object.assign(data, {
       eventType: dataJson.eventType,
       time: dataJson.time ? EventTime.parse(dataJson.time) : undefined,
-      place: new NamedPlace(dataJson.place)
+      place: dataJson.place === undefined ? undefined : NamedPlace.fromJson(dataJson.place)
     })
     return data
   }
