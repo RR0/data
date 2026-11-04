@@ -14,6 +14,7 @@ export class OrganizationFactory<O extends Organization = Organization, J extend
     const id = base.id || orgJson.dirName.replaceAll("/", "-")
     const org = this.create(id, orgJson)
     org.title = base.title
+    org.url = base.url
     org.dirName = base.dirName
     org.parent = base.parent
     return org

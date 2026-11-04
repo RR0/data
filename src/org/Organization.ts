@@ -11,6 +11,11 @@ export class Organization implements RR0Data {
 
   title: string
 
+  /**
+   * Public URL of the organization (not its RR0 URL).
+   */
+  url?: string
+
   events: RR0Event[] = []
 
   constructor(readonly id: string, readonly places: Place[], readonly kind: OrganizationKind,
