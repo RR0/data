@@ -2,7 +2,7 @@
   "name": "@rr0/data",
   "type": "module",
   "author": "Jérôme Beau <rr0@rr0.org> (https://rr0.org)",
-  "version": "0.3.56",
+  "version": "0.3.57",
   "description": "RR0 data model",
   "exports": {
     ".": {
@@ -35,7 +35,7 @@
     "@rr0/lang": "^0.1.12",
     "@rr0/place": "^0.5.5",
     "@rr0/time": "^2.2.0",
-    "glob": "^11.0.3"
+    "glob": "^14.0.6"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
