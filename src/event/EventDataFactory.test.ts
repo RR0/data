@@ -62,4 +62,25 @@ describe("EventDatafactory", () => {
     expect(EventTime.start(event.time).day.value).toBe(19)
     expect(event.sources[0].publication.time.toString()).toBe("1953/1955")
   })
+
+  test("a source keeps the sources it relies upon", () => {
+    const factory = new RR0EventFactory()
+    const event = factory.parse({
+      type: "image", time: "2024-03-06", url: "portrait.png",
+      sources: [{
+        title: "Renaud Évrard : la psychologie du paranormal",
+        url: "https://editions.univ-lorraine.fr/edul/announcement/view/10",
+        publication: {publisher: "Éditions de l'Université de Lorraine", time: "2024-03-11"},
+        sources: [{
+          title: "Entre Nous avec Renaud Evrard",
+          url: "https://moselle.tv/entre-nous-avec-renaud-evrard",
+          publication: {publisher: "Moselle TV", time: "2024-03-06"}
+        }]
+      }]
+    } as any)
+    const previousSources = event.sources[0].sources
+    expect(previousSources.length).toBe(1)
+    expect(previousSources[0].title).toBe("Entre Nous avec Renaud Evrard")
+    expect(previousSources[0].publication.publisher).toBe("Moselle TV")
+  })
 })

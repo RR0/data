@@ -63,6 +63,8 @@ export abstract class AbstractDataFactory<T extends RR0Data, J extends RR0DataJs
       type: json.type,
       index: json.index,
       events: this.parseEvents(json.events, parent),
+      // The sources this one relies upon (a news item reporting a TV show, for instance).
+      sources: this.parseSources(json.sources, parent),
       previousSourceRefs: json.previousSourceRefs
     })
     if (publicationJson) {
