@@ -138,4 +138,26 @@ describe("PeopleFactory", () => {
     expect(parsed).toEqual(expected)
     expect(parsed.title).toEqual("Jean-Luc Vertongen")
   })
+
+  test("first image event is the portrait", () => {
+    const absolute = factory.parse({
+      firstNames: ["George", "Walker"], lastName: "Bush", dirName: "people/b/BushGeorgeWalker",
+      events: [{type: "image", url: "/time/2/0/1/4/04/BushGeorgeW.jpg", name: "Bush"} as any]
+    })
+    expect(absolute.image).toBe("/time/2/0/1/4/04/BushGeorgeW.jpg")
+    const relative = factory.parse({
+      firstNames: ["Jérôme"], lastName: "Beau", dirName: "people/b/BeauJerome",
+      events: [{type: "image", url: "photo.jpg", name: "Beau"} as any]
+    })
+    expect(relative.image).toBe("/people/b/BeauJerome/photo.jpg")
+    const external = factory.parse({firstNames: ["Jérôme"], lastName: "Beau",
+      events: [{type: "image", url: "https://example.org/photo.jpg"} as any]})
+    expect(external.image).toBeUndefined()
+  })
+
+  test("image field wins over image events", () => {
+    const people = factory.parse({firstNames: ["Jérôme"], lastName: "Beau", image: "/a.jpg",
+      events: [{type: "image", url: "/b.jpg"} as any]})
+    expect(people.image).toBe("/a.jpg")
+  })
 })

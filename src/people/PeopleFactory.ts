@@ -8,6 +8,8 @@ import { CountryCode } from "../org/country/CountryCode.js"
 import { Gender } from "@rr0/common"
 import * as assert from "node:assert"
 import { StringUtil } from "../util/string/index.js"
+import path from "path"
+import { RR0Data } from "../RR0Data.js"
 
 export class PeopleFactory extends TypedDataFactory<People, PeopleJson> {
 
@@ -73,7 +75,7 @@ export class PeopleFactory extends TypedDataFactory<People, PeopleJson> {
     const discredited = json.discredited || false
     const gender = Gender[json.gender] || Gender.male
     const people = new People(firstNames, lastName, pseudonyms, occupations, countries,
-      discredited, gender, data.id, data.dirName, data.image, data.url, data.events,
+      discredited, gender, data.id, data.dirName, this.portrait(data, json), data.url, data.events,
       qualifier, data.surname)
     if (titleOverride) {
       people.title = people.titleOverride = titleOverride
@@ -81,6 +83,30 @@ export class PeopleFactory extends TypedDataFactory<People, PeopleJson> {
       people.title = title
     }
     return people
+  }
+
+  /**
+   * The picture representing the people (as in the previews of the links to their page).
+   *
+   * It is the "image" of the JSON if any, else a default portrait file of the people's directory (`portrait.jpg`…),
+   * found by the renderer itself, else the first "image" event: its url can be relative to the people's directory or
+   * an absolute path in the site (`/time/2/0/1/4/04/BushGeorgeW.jpg`).
+   */
+  protected portrait(data: RR0Data, json: PeopleJson): string | undefined {
+    const image = json.image || data.image
+    if (image) {
+      return image
+    }
+    const images = data.events.filter(event => event.eventType === "image" && (event as RR0Data).url)
+      .map(event => (event as RR0Data).url!)
+    if (images.length <= 0 || images.some(url => this.previewFileNames.includes(url))) {
+      return undefined
+    }
+    const url = images[0]
+    if (/^[a-z]+:/i.test(url)) {
+      return undefined  // Only pictures of the site
+    }
+    return url.startsWith("/") ? url : path.posix.join("/", data.dirName || "", url)
   }
 
   protected createTitle(json: PeopleJson): string {
