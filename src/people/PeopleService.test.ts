@@ -13,6 +13,8 @@ describe("PeopleService", () => {
   const jesusDir = path.join(rootDir, "j/Jesus")
   const vonBraunDir = path.join(rootDir, "v/VonBraunWerner")
   const vertongenDir = path.join(rootDir, "v/VertongenJeanLuc")
+  const bushFatherDir = path.join(rootDir, "b/BushGeorgeHerbertWalker")
+  const bushSonDir = path.join(rootDir, "b/BushGeorgeWalker")
   const files = [
     aristoteDir,
     beauDir,
@@ -21,10 +23,18 @@ describe("PeopleService", () => {
     jesusDir,
     vonBraunDir,
     vertongenDir,
+    bushFatherDir,
+    bushSonDir,
     path.join("test/science/crypto/ufo/enquete/dossier", "Villa"),
     path.join("test/science/crypto/ufo/enquete/dossier", "WaltonTravis")
   ]
   const service = new PeopleService(rr0TestUtil.dataService, rr0TestUtil.peopleFactory, {rootDir, files})
+
+  test("full name resolves to its own directory despite a cached homonym", () => {
+    expect(service.createFromTitle("George Herbert Walker Bush").dirName).toBe(bushFatherDir)
+    expect(service.createFromTitle("George Walker Bush").dirName).toBe(bushSonDir)
+    expect(service.createFromTitle("George Herbert Walker Bush").dirName).toBe(bushFatherDir)
+  })
 
   test("build people with one first name", () => {
     const expected = new People(["Jérôme"], "Beau", [], [], [], false, undefined, undefined, beauDir)

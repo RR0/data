@@ -41,8 +41,19 @@ export class PeopleService extends AbstractDataService<People, PeopleJson> {
     return StringUtil.textToCamel(lastName) || titleKey
   }
 
+  /**
+   * The directory of the people named so.
+   *
+   * A full name matching a people directory resolves to it, even if another people with the same last name was cached
+   * before (George W. Bush after George H. W. Bush). Otherwise, the last people cached under this last name is
+   * assumed (a last name alone, or a name with a middle name the directory doesn't have).
+   */
   protected dirNameFromNames(lastName: string, firstNames: string[], title: string) {
+    const exactDir = this.getUrl(lastName, firstNames)
+    if (firstNames.length > 0 && this.files.indexOf(exactDir) >= 0) {
+      return exactDir
+    }
     const cacheKey = this.cacheKey(lastName, title)
-    return this.cache.get(cacheKey)?.dirName || this.getUrl(lastName, firstNames)
+    return this.cache.get(cacheKey)?.dirName || exactDir
   }
 }
