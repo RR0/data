@@ -1,6 +1,6 @@
 import { PeopleService } from "./PeopleService.js"
 import { People } from "./People.js"
-import { describe, expect, test } from "vitest"
+import { beforeEach, describe, expect, test } from "vitest"
 import path from "path"
 import { rr0TestUtil } from "../test/index.js"
 
@@ -34,6 +34,73 @@ describe("PeopleService", () => {
     expect(service.createFromTitle("George Herbert Walker Bush").dirName).toBe(bushFatherDir)
     expect(service.createFromTitle("George Walker Bush").dirName).toBe(bushSonDir)
     expect(service.createFromTitle("George Herbert Walker Bush").dirName).toBe(bushFatherDir)
+  })
+
+  describe("full name without a directory of its own", () => {
+    const dir = (name: string) => path.join(rootDir, name.charAt(0).toLowerCase(), name)
+    const names = ["RandleKevinD", "BakerRobertML", "BakerAlan", "CarterJimmy", "KlassPhilipJ", "BushGeorgeWalker",
+      "BushGeorgeHerbertWalker", "HarrisPaola", "RandlesJenny", "SprinkleRonaldLeo"]
+    let lookup: PeopleService
+
+    beforeEach(() => {
+      lookup = new PeopleService(rr0TestUtil.dataService, rr0TestUtil.peopleFactory, {rootDir, files: names.map(dir)})
+    })
+
+    function expectDir(title: string, name: string | undefined) {
+      expect(lookup.createFromTitle(title).dirName, title).toBe(name && dir(name))
+    }
+
+    test("leads to the only compatible one", () => {
+      expectDir("Kevin Douglas Randle", "RandleKevinD")
+      expectDir("Randle, Kevin Douglas", "RandleKevinD")
+      expectDir("Kevin Randle", "RandleKevinD")
+      expectDir("Robert M. L. Baker", "BakerRobertML")
+      expectDir("Baker, R. M. L., Jr.", "BakerRobertML")
+      expectDir("Baker, R. M.", "BakerRobertML")
+      expectDir("Philip Klass", "KlassPhilipJ")
+    })
+
+    test("does not lead to a homonym met before", () => {
+      expectDir("Jimmy Carter", "CarterJimmy")
+      expectDir("Angela Carter", undefined)
+      expectDir("Alan Baker", "BakerAlan")
+      expectDir("Robert A. Baker", undefined)
+      expectDir("Robert M. L. Baker", "BakerRobertML")
+    })
+
+    test("can be an initial, a diminutive or a middle name", () => {
+      expectDir("Harris, P.", "HarrisPaola")
+      expectDir("P. Harris", "HarrisPaola")  // Mentioned before
+      expectDir("Phil J. Klass", "KlassPhilipJ")
+      expectDir("Leo Sprinkle", "SprinkleRonaldLeo")
+      expectDir("A. Klass", undefined)
+      expectDir("Ed Klass", undefined)
+    })
+
+    test("an initial is not enough in a text", () => {
+      expectDir("P. Harris", undefined)
+    })
+
+    test("several compatible ones are told apart by the last one met", () => {
+      expectDir("George Bush", undefined)
+      expectDir("George Walker Bush", "BushGeorgeWalker")
+      expectDir("George Bush", "BushGeorgeWalker")
+      expectDir("George Herbert Walker Bush", "BushGeorgeHerbertWalker")
+      expectDir("George Bush", "BushGeorgeHerbertWalker")
+    })
+
+    test("a title is not a first name", () => {
+      expectDir("Robert M. L. Baker", "BakerRobertML")
+      expectDir("Dr. Baker", "BakerRobertML")
+      expectDir("M. Baker", "BakerRobertML")
+      expectDir("Dr. Alan Baker", "BakerAlan")
+    })
+
+    test("leads to the one known under that name", async () => {
+      const known = new People(["Jenny"], "Randles", ["Jennifer Randles"])
+      lookup["register"](known, dir("RandlesJenny"))
+      expectDir("Jennifer Randles", "RandlesJenny")
+    })
   })
 
   test("build people with one first name", () => {
