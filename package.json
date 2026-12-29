@@ -49,5 +49,10 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "overrides": {
+    "@googlemaps/google-maps-services-js": {
+      "query-string": "^10.0.1"
+    }
   }
 }
