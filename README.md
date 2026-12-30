@@ -142,6 +142,7 @@ Only what the application uses ends up in its bundle.
 
 ## Recent changes
 
+- **0.3.62**: uses `@rr0/place` 0.6, which no longer stores what Google Maps returns.
 - **0.3.60**: a full name no longer leads to a homonym.
 - **0.3.59**: the first `image` event of a people is its portrait.
 - **0.3.58**: a source keeps the sources it relies upon.
